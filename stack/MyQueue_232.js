@@ -17,9 +17,6 @@ MyQueue.prototype.peek = function () {
     return this.outstack[this.outstack.length - 1]
 };
 
-/**
- * @return {boolean}
- */
 MyQueue.prototype.empty = function () {
     return this.instack.length === 0 && this.outstack.length === 0
 };

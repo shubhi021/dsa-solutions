@@ -1,37 +1,31 @@
+var reorderList = function (head) {
+    if (!head || !head.next) {
+        return head;
+    }
 
-var reorderList = function(head) {
-    if(!head || !head.next)
-    return head;
-
-    let fast = head;
     let slow = head;
-
-    while(fast && fast.next)
-    {
+    let fast = head;
+    while (fast && fast.next) {
         slow = slow.next;
         fast = fast.next.next;
     }
-
     let prev = null;
     let cur = slow.next;
     slow.next = null;
 
-
-    while(cur)
-    {
-        let next = cur.next;
+    while (cur) {
+        let newNode = cur.next;
         cur.next = prev;
-        prev= cur;
-        cur= next;
+        prev = cur;
+        cur = newNode;
     }
 
     let first = head;
     let second = prev;
 
-    while(second)
-    {
-        let temp1 = first.next;
-        let temp2 = second.next;
+    while (second) {
+        temp1 = first.next;
+        temp2 = second.next;
 
         first.next = second;
         second.next = temp1;
@@ -39,9 +33,4 @@ var reorderList = function(head) {
         first = temp1;
         second = temp2;
     }
-    return head;
-
-
-
-
 };
